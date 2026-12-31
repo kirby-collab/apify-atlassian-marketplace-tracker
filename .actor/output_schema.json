@@ -1,0 +1,25 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Atlassian Marketplace App & Review Tracker output",
+  "description": "App snapshot records and review records in the default dataset, plus a run summary.",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Apps and reviews",
+      "description": "Dataset records. recordType is \"app\" for one snapshot per app and \"review\" for one app review per record.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?clean=true&format=json"
+    },
+    "apps": {
+      "type": "string",
+      "title": "App summary columns",
+      "description": "Dataset with app summary columns.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?format=json&fields=recordType,appKey,appUrl,name,rating,reviewCount,totalInstalls,pricingSummary,developerName,changeStatus,scrapedAt"
+    },
+    "summary": {
+      "type": "string",
+      "title": "Run summary",
+      "description": "Counts of apps found, not found, failed, reviews scraped, baseline/changed/unchanged apps, and charged events.",
+      "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "actorKeyValueStoreSchemaVersion": 1,
+  "title": "Atlassian Marketplace tracker storage",
+  "description": "Run summary for the Atlassian Marketplace tracker.",
+  "collections": {
+    "summary": {
+      "title": "Run summary",
+      "description": "Counts and errors for this run.",
+      "key": "SUMMARY",
+      "contentTypes": [
+        "application/json"
+      ]
+    }
+  }
+}

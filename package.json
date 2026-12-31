@@ -1,0 +1,17 @@
+{
+  "name": "atlassian-marketplace-tracker",
+  "version": "0.1.0",
+  "description": "Atlassian Marketplace App & Review Tracker. HTTP only.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/marketplace.test.js"
+  },
+  "dependencies": {
+    "apify": "3.8.0"
+  }
+}

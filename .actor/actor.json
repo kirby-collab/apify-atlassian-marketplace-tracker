@@ -1,0 +1,27 @@
+{
+  "actorSpecification": 1,
+  "name": "atlassian-marketplace-tracker",
+  "title": "Atlassian Marketplace Scraper: Jira & Confluence Apps, Reviews, Pricing",
+  "description": "Atlassian Marketplace scraper and tracker for Jira apps and Confluence apps. Export app reviews, ratings, installs, vendor details, and Cloud, Server, and Data Center pricing. Track changes between runs. HTTP only, no proxy needed.",
+  "seoTitle": "Atlassian Marketplace Scraper: Jira & Confluence App Reviews, Pricing",
+  "seoDescription": "Scrape Atlassian Marketplace Jira apps and Confluence apps, including app reviews, ratings, installs, vendors, and pricing. No proxy or API key needed.",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "ECOMMERCE",
+    "LEAD_GENERATION"
+  ],
+  "version": "0.1",
+  "minMemoryMbytes": 256,
+  "defaultMemoryMbytes": 512,
+  "meta": {
+    "templateId": "js-empty",
+    "generatedBy": "Grok Bot"
+  },
+  "input": "./input_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json",
+    "keyValueStore": "./key_value_store_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "output": "./output_schema.json"
+}

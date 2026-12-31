@@ -1,0 +1,125 @@
+{
+  "title": "Atlassian Marketplace App & Review Tracker input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "appUrls": {
+      "title": "App keys or URLs",
+      "type": "array",
+      "description": "Atlassian Marketplace app keys or listing URLs, e.g. is.origo.jira.tempo-plugin or https://marketplace.atlassian.com/apps/1219004/worklogs-time-tracking-time-reports-timesheets. Processed before search keywords.",
+      "editor": "stringList",
+      "prefill": []
+    },
+    "searchQueries": {
+      "title": "Search keywords",
+      "type": "array",
+      "description": "Atlassian Marketplace search keywords, e.g. time tracking, diagrams, or workflow. Apps are taken in search-result order.",
+      "editor": "stringList",
+      "prefill": [
+        "time tracking"
+      ]
+    },
+    "hosting": {
+      "title": "Hosting",
+      "type": "string",
+      "description": "Return apps, pricing, and reviews for this hosting type. App-level ratings and review counts always cover all hosting types.",
+      "enum": [
+        "all",
+        "cloud",
+        "server",
+        "datacenter"
+      ],
+      "enumTitles": [
+        "All hosting types",
+        "Cloud",
+        "Server",
+        "Data Center"
+      ],
+      "default": "all",
+      "editor": "select"
+    },
+    "maxApps": {
+      "title": "Max apps",
+      "type": "integer",
+      "description": "Maximum total number of unique apps targeted across all app URLs and search keywords.",
+      "default": 24,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "includeReviews": {
+      "title": "Include reviews",
+      "type": "boolean",
+      "description": "Also return public app reviews with vendor replies, as separate review records.",
+      "default": true
+    },
+    "maxReviewsPerApp": {
+      "title": "Max reviews per app",
+      "type": "integer",
+      "description": "Maximum reviews to return per app. Set to 0 to return no review records.",
+      "default": 20,
+      "minimum": 0,
+      "maximum": 2000
+    },
+    "reviewSort": {
+      "title": "Review sort",
+      "type": "string",
+      "description": "Order of reviews on Atlassian Marketplace.",
+      "enum": [
+        "newest",
+        "helpful",
+        "highest_rated",
+        "lowest_rated"
+      ],
+      "default": "newest"
+    },
+    "includePricing": {
+      "title": "Include pricing",
+      "type": "boolean",
+      "description": "Include published live pricing tiers for the selected hosting types.",
+      "default": true
+    },
+    "trackChanges": {
+      "title": "Track changes between runs",
+      "type": "boolean",
+      "description": "Compare each app with the previous run of the same monitor and report rating, review count, pricing, version, name, and vendor changes, plus new reviews.",
+      "default": true
+    },
+    "monitorName": {
+      "title": "Monitor name",
+      "type": "string",
+      "description": "Separate change history per monitor, e.g. one per competitor set or schedule.",
+      "default": "default",
+      "editor": "textfield"
+    },
+    "outputChangesOnly": {
+      "title": "Output only changed apps",
+      "type": "boolean",
+      "description": "After a baseline exists, output only apps whose snapshot changed and only reviews that are new since the last run. Unchanged snapshots are not charged.",
+      "default": false
+    },
+    "maxConcurrency": {
+      "title": "Max concurrency",
+      "type": "integer",
+      "description": "How many apps to process in parallel.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 5
+    },
+    "requestTimeoutSecs": {
+      "title": "Request timeout (seconds)",
+      "type": "integer",
+      "description": "Per-request timeout.",
+      "default": 20,
+      "minimum": 5,
+      "maximum": 60
+    },
+    "requestIntervalMs": {
+      "title": "Minimum interval between requests (ms)",
+      "type": "integer",
+      "description": "Polite pacing across all requests. Raise it if Atlassian Marketplace returns HTTP 429.",
+      "default": 350,
+      "minimum": 100,
+      "maximum": 5000
+    }
+  }
+}

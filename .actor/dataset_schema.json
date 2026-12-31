@@ -1,0 +1,803 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "type": "object",
+    "properties": {
+      "recordType": {
+        "type": "string",
+        "description": "app for an app snapshot, review for a single app review.",
+        "nullable": true,
+        "example": "app",
+        "enum": [
+          "app",
+          "review"
+        ]
+      },
+      "status": {
+        "type": "string",
+        "description": "App records: found, not_found, blocked, error, parse_error, or invalid_input.",
+        "nullable": true,
+        "example": "found"
+      },
+      "appKey": {
+        "type": "string",
+        "description": "Atlassian Marketplace app key.",
+        "nullable": true,
+        "example": "com.example.time-tracker"
+      },
+      "appId": {
+        "type": "string",
+        "description": "Numeric Atlassian Marketplace listing ID.",
+        "nullable": true,
+        "example": "123456"
+      },
+      "appUrl": {
+        "type": "string",
+        "description": "Canonical app listing URL.",
+        "nullable": true,
+        "example": "https://marketplace.atlassian.com/apps/123456/example-app"
+      },
+      "appName": {
+        "type": "string",
+        "description": "Review records: name of the app the review belongs to.",
+        "nullable": true,
+        "example": "Example Time Tracker"
+      },
+      "name": {
+        "type": "string",
+        "description": "App name.",
+        "nullable": true,
+        "example": "Example Time Tracker"
+      },
+      "tagline": {
+        "type": "string",
+        "description": "Short app tagline.",
+        "nullable": true,
+        "example": "Track time and create reports."
+      },
+      "appDescription": {
+        "type": "string",
+        "description": "App summary from the listing.",
+        "nullable": true,
+        "example": "This is an example description."
+      },
+      "listingStatus": {
+        "type": "string",
+        "description": "Marketplace listing status.",
+        "nullable": true,
+        "example": "public"
+      },
+      "iconUrl": {
+        "type": "string",
+        "description": "App icon URL, when included by Atlassian.",
+        "nullable": true,
+        "example": "https://marketplace.atlassian.com/product-listing/files/example"
+      },
+      "rating": {
+        "type": "number",
+        "description": "Average rating (app) or star rating (review).",
+        "nullable": true,
+        "example": 4.5
+      },
+      "reviewCount": {
+        "type": "integer",
+        "description": "Total number of public reviews across hosting types.",
+        "nullable": true,
+        "example": 120
+      },
+      "ratingDistribution": {
+        "type": "object",
+        "description": "Exact public review counts per star: star5..star1.",
+        "nullable": true,
+        "example": {
+          "star5": 80,
+          "star4": 25,
+          "star3": 8,
+          "star2": 4,
+          "star1": 3
+        },
+        "required": [],
+        "additionalProperties": true,
+        "properties": {
+          "star5": {
+            "type": "integer",
+            "description": "Number of reviews with this star rating.",
+            "nullable": true
+          },
+          "star4": {
+            "type": "integer",
+            "description": "Number of reviews with this star rating.",
+            "nullable": true
+          },
+          "star3": {
+            "type": "integer",
+            "description": "Number of reviews with this star rating.",
+            "nullable": true
+          },
+          "star2": {
+            "type": "integer",
+            "description": "Number of reviews with this star rating.",
+            "nullable": true
+          },
+          "star1": {
+            "type": "integer",
+            "description": "Number of reviews with this star rating.",
+            "nullable": true
+          }
+        }
+      },
+      "totalInstalls": {
+        "type": "integer",
+        "description": "Total installs reported by Atlassian.",
+        "nullable": true,
+        "example": 5100
+      },
+      "totalUsers": {
+        "type": "integer",
+        "description": "Total users reported by Atlassian, or null when unavailable.",
+        "nullable": true,
+        "example": 70000
+      },
+      "downloads": {
+        "type": "integer",
+        "description": "Total downloads reported by Atlassian.",
+        "nullable": true,
+        "example": 28000
+      },
+      "hosting": {
+        "type": [
+          "array",
+          "string"
+        ],
+        "description": "App records: available hosting types among those requested. Review records: hosting type of the review.",
+        "nullable": true,
+        "example": [
+          "cloud"
+        ]
+      },
+      "latestVersions": {
+        "type": "array",
+        "description": "Latest version for each hosting type.",
+        "nullable": true,
+        "example": [
+          {
+            "hosting": "cloud",
+            "version": "1.2.0",
+            "releaseDate": "2025-01-15",
+            "paymentModel": "atlassian",
+            "deployment": "forge"
+          }
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "hosting": {
+              "type": "string",
+              "description": "Hosting type.",
+              "nullable": true
+            },
+            "version": {
+              "type": "string",
+              "description": "Version name.",
+              "nullable": true
+            },
+            "releaseDate": {
+              "type": "string",
+              "description": "Release date.",
+              "nullable": true
+            },
+            "paymentModel": {
+              "type": "string",
+              "description": "Payment model reported by Atlassian.",
+              "nullable": true
+            },
+            "deployment": {
+              "type": "string",
+              "description": "Deployment type, such as forge, connect, server, or datacenter.",
+              "nullable": true
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "worksWith": {
+        "type": "array",
+        "description": "Compatible Atlassian products, such as jira or confluence.",
+        "nullable": true,
+        "example": [
+          "jira"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "categories": {
+        "type": "array",
+        "description": "App categories.",
+        "nullable": true,
+        "example": [
+          "Time tracking"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "keywords": {
+        "type": "array",
+        "description": "Keywords tagged on the listing.",
+        "nullable": true,
+        "example": [
+          "Time tracking"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "paymentModels": {
+        "type": "array",
+        "description": "Payment models of the latest versions, such as atlassian or free.",
+        "nullable": true,
+        "example": [
+          "atlassian"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "pricingSummary": {
+        "type": "string",
+        "description": "Summary of free availability and the lowest published paid price.",
+        "nullable": true,
+        "example": "Free plan available. From $60/year (cloud, 15 users)"
+      },
+      "pricingPlans": {
+        "type": "array",
+        "description": "Published live pricing tiers for each hosting type.",
+        "nullable": true,
+        "example": [
+          {
+            "hosting": "cloud",
+            "name": "15 users",
+            "priceLabel": "$60/year",
+            "priceUsd": 60,
+            "renewalPriceUsd": 60,
+            "interval": "year",
+            "monthsValid": 12,
+            "unitCount": 15,
+            "priceType": "fixed",
+            "editionType": "user-tier",
+            "licenseType": "COMMERCIAL"
+          }
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "hosting": {
+              "type": "string",
+              "description": "Hosting type.",
+              "nullable": true
+            },
+            "name": {
+              "type": "string",
+              "description": "Pricing tier name.",
+              "nullable": true
+            },
+            "priceLabel": {
+              "type": "string",
+              "description": "Formatted price in USD.",
+              "nullable": true
+            },
+            "priceUsd": {
+              "type": "number",
+              "description": "Price in USD as published by Atlassian.",
+              "nullable": true
+            },
+            "renewalPriceUsd": {
+              "type": "number",
+              "description": "Renewal price in USD as published by Atlassian.",
+              "nullable": true
+            },
+            "interval": {
+              "type": "string",
+              "description": "Billing interval.",
+              "nullable": true
+            },
+            "monthsValid": {
+              "type": "integer",
+              "description": "Number of months covered.",
+              "nullable": true
+            },
+            "unitCount": {
+              "type": "integer",
+              "description": "User count of the tier, or null for unlimited.",
+              "nullable": true
+            },
+            "priceType": {
+              "type": "string",
+              "description": "fixed for a tier price, per_user for a per-user rate.",
+              "nullable": true
+            },
+            "editionType": {
+              "type": "string",
+              "description": "Atlassian edition type.",
+              "nullable": true
+            },
+            "licenseType": {
+              "type": "string",
+              "description": "License type.",
+              "nullable": true
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "hasFreePlan": {
+        "type": "boolean",
+        "description": "True when the app is free or offers a free pricing tier.",
+        "nullable": true,
+        "example": true
+      },
+      "isFree": {
+        "type": "boolean",
+        "description": "True when the app is completely free; false when it has paid tiers.",
+        "nullable": true,
+        "example": false
+      },
+      "lowestPaidMonthlyPriceUsd": {
+        "type": "number",
+        "description": "Lowest positive fixed monthly price in USD.",
+        "nullable": true,
+        "example": 12
+      },
+      "pricingLastModified": {
+        "type": "string",
+        "description": "Most recent modification time of the returned pricing.",
+        "nullable": true,
+        "example": "2025-01-15T12:00:00.000Z"
+      },
+      "developerName": {
+        "type": "string",
+        "description": "App vendor name.",
+        "nullable": true,
+        "example": "Example Vendor"
+      },
+      "developerId": {
+        "type": "string",
+        "description": "Atlassian Marketplace vendor ID.",
+        "nullable": true,
+        "example": "100001"
+      },
+      "developerUrl": {
+        "type": "string",
+        "description": "Vendor page on Atlassian Marketplace.",
+        "nullable": true,
+        "example": "https://marketplace.atlassian.com/vendors/100001/example-vendor"
+      },
+      "developerSupportUrl": {
+        "type": "string",
+        "description": "Vendor support URL.",
+        "nullable": true,
+        "example": "https://example.com/support"
+      },
+      "developerDocumentationUrl": {
+        "type": "string",
+        "description": "App documentation URL.",
+        "nullable": true,
+        "example": "https://example.com/docs"
+      },
+      "developerPrivacyUrl": {
+        "type": "string",
+        "description": "Vendor privacy policy URL.",
+        "nullable": true,
+        "example": "https://example.com/privacy"
+      },
+      "developerStatusUrl": {
+        "type": "string",
+        "description": "App status page URL.",
+        "nullable": true,
+        "example": "https://example.com/status"
+      },
+      "cloudFortified": {
+        "type": "boolean",
+        "description": "True when the app is approved for Atlassian Cloud Fortified.",
+        "nullable": true,
+        "example": true
+      },
+      "storesPersonalData": {
+        "type": "boolean",
+        "description": "Whether the vendor declares that the app stores personal data.",
+        "nullable": true,
+        "example": false
+      },
+      "lastModified": {
+        "type": "string",
+        "description": "Listing modification time.",
+        "nullable": true,
+        "example": "2025-01-15T12:00:00.000Z"
+      },
+      "sources": {
+        "type": "array",
+        "description": "Where the app came from: direct input or search, with position.",
+        "nullable": true,
+        "example": [
+          {
+            "type": "search",
+            "value": "time tracking",
+            "position": 1
+          }
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "description": "input or search.",
+              "nullable": true
+            },
+            "value": {
+              "type": "string",
+              "description": "Original input or search keyword.",
+              "nullable": true
+            },
+            "position": {
+              "type": "integer",
+              "description": "Position in search results.",
+              "nullable": true
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "reviewsScraped": {
+        "type": "integer",
+        "description": "Number of review records returned for this app.",
+        "nullable": true,
+        "example": 2
+      },
+      "changeStatus": {
+        "type": "string",
+        "description": "baseline, changed, unchanged, or not_tracked.",
+        "nullable": true,
+        "example": "baseline"
+      },
+      "changes": {
+        "type": "array",
+        "description": "Detected changes: field, before, after.",
+        "nullable": true,
+        "example": [
+          {
+            "field": "reviewCount",
+            "before": 119,
+            "after": 120
+          }
+        ],
+        "items": {
+          "type": "object",
+          "properties": {
+            "field": {
+              "type": "string",
+              "description": "Changed field.",
+              "nullable": true
+            },
+            "before": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Previous value.",
+              "nullable": true
+            },
+            "after": {
+              "type": [
+                "string",
+                "number"
+              ],
+              "description": "Current value.",
+              "nullable": true
+            }
+          },
+          "required": [],
+          "additionalProperties": true
+        }
+      },
+      "previousScrapedAt": {
+        "type": "string",
+        "description": "Timestamp of the previous snapshot for this monitor.",
+        "nullable": true,
+        "example": "2025-01-15T12:00:00.000Z"
+      },
+      "newReviewIds": {
+        "type": "array",
+        "description": "Review IDs seen now but not in the previous run.",
+        "nullable": true,
+        "example": [
+          "000000000000000000000001"
+        ],
+        "items": {
+          "type": "string"
+        }
+      },
+      "monitorName": {
+        "type": "string",
+        "description": "Monitor name used for change history.",
+        "nullable": true,
+        "example": "default"
+      },
+      "reviewId": {
+        "type": "string",
+        "description": "Review ID.",
+        "nullable": true,
+        "example": "000000000000000000000001"
+      },
+      "reviewUrl": {
+        "type": "string",
+        "description": "Permanent review URL.",
+        "nullable": true,
+        "example": "https://marketplace.atlassian.com/apps/123456/example-app?reviewId=000000000000000000000001"
+      },
+      "reviewDate": {
+        "type": "string",
+        "description": "Review date (ISO 8601).",
+        "nullable": true,
+        "example": "2025-01-15T12:00:00.000Z"
+      },
+      "body": {
+        "type": "string",
+        "description": "Review text.",
+        "nullable": true,
+        "example": "This app works well for our team."
+      },
+      "totalVotes": {
+        "type": "integer",
+        "description": "Total votes on the review.",
+        "nullable": true,
+        "example": 3
+      },
+      "helpfulVotes": {
+        "type": "integer",
+        "description": "Helpful votes on the review.",
+        "nullable": true,
+        "example": 3
+      },
+      "developerReply": {
+        "type": "string",
+        "description": "Vendor reply text, if any.",
+        "nullable": true,
+        "example": "Thank you for your feedback."
+      },
+      "isNewSinceLastRun": {
+        "type": "boolean",
+        "description": "Review records: true if not seen in the previous run of this monitor.",
+        "nullable": true,
+        "example": true
+      },
+      "httpStatus": {
+        "type": "integer",
+        "description": "HTTP status of the app listing request, or of the failed request.",
+        "nullable": true,
+        "example": 200
+      },
+      "charged": {
+        "type": "boolean",
+        "description": "True when this app snapshot was billed.",
+        "nullable": true,
+        "example": true
+      },
+      "warnings": {
+        "type": "array",
+        "description": "Non-fatal problems while retrieving reviews or review aggregates.",
+        "nullable": true,
+        "example": [],
+        "items": {
+          "type": "string"
+        }
+      },
+      "error": {
+        "type": "string",
+        "description": "Error message, if any.",
+        "nullable": true,
+        "example": "App listing not found"
+      },
+      "scrapedAt": {
+        "type": "string",
+        "description": "Scrape timestamp (ISO 8601).",
+        "nullable": true,
+        "example": "2025-01-15T12:00:00.000Z"
+      }
+    },
+    "required": [],
+    "additionalProperties": true
+  },
+  "views": {
+    "apps": {
+      "title": "App snapshots",
+      "transformation": {
+        "fields": [
+          "appKey",
+          "name",
+          "status",
+          "rating",
+          "reviewCount",
+          "totalInstalls",
+          "hosting",
+          "pricingSummary",
+          "developerName",
+          "changeStatus",
+          "scrapedAt"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appKey": {
+            "label": "App Key",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "status": {
+            "label": "Status",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewCount": {
+            "label": "Review Count",
+            "format": "number"
+          },
+          "totalInstalls": {
+            "label": "Total Installs",
+            "format": "number"
+          },
+          "hosting": {
+            "label": "Hosting",
+            "format": "text"
+          },
+          "pricingSummary": {
+            "label": "Pricing Summary",
+            "format": "text"
+          },
+          "developerName": {
+            "label": "Developer Name",
+            "format": "text"
+          },
+          "changeStatus": {
+            "label": "Change Status",
+            "format": "text"
+          },
+          "scrapedAt": {
+            "label": "Scraped At",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "reviews": {
+      "title": "Reviews",
+      "transformation": {
+        "fields": [
+          "appKey",
+          "appName",
+          "reviewId",
+          "rating",
+          "reviewDate",
+          "body",
+          "hosting",
+          "helpfulVotes",
+          "developerReply",
+          "isNewSinceLastRun"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appKey": {
+            "label": "App Key",
+            "format": "text"
+          },
+          "appName": {
+            "label": "App Name",
+            "format": "text"
+          },
+          "reviewId": {
+            "label": "Review Id",
+            "format": "text"
+          },
+          "rating": {
+            "label": "Rating",
+            "format": "number"
+          },
+          "reviewDate": {
+            "label": "Review Date",
+            "format": "date"
+          },
+          "body": {
+            "label": "Body",
+            "format": "text"
+          },
+          "hosting": {
+            "label": "Hosting",
+            "format": "text"
+          },
+          "helpfulVotes": {
+            "label": "Helpful Votes",
+            "format": "number"
+          },
+          "developerReply": {
+            "label": "Developer Reply",
+            "format": "text"
+          },
+          "isNewSinceLastRun": {
+            "label": "Is New Since Last Run",
+            "format": "boolean"
+          }
+        }
+      }
+    },
+    "pricing": {
+      "title": "Pricing",
+      "transformation": {
+        "fields": [
+          "appKey",
+          "name",
+          "developerName",
+          "paymentModels",
+          "pricingSummary",
+          "hasFreePlan",
+          "isFree",
+          "lowestPaidMonthlyPriceUsd",
+          "pricingPlans"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "appKey": {
+            "label": "App Key",
+            "format": "text"
+          },
+          "name": {
+            "label": "Name",
+            "format": "text"
+          },
+          "developerName": {
+            "label": "Developer Name",
+            "format": "text"
+          },
+          "paymentModels": {
+            "label": "Payment Models",
+            "format": "array"
+          },
+          "pricingSummary": {
+            "label": "Pricing Summary",
+            "format": "text"
+          },
+          "hasFreePlan": {
+            "label": "Has Free Plan",
+            "format": "boolean"
+          },
+          "isFree": {
+            "label": "Is Free",
+            "format": "boolean"
+          },
+          "lowestPaidMonthlyPriceUsd": {
+            "label": "Lowest Paid Monthly Price Usd",
+            "format": "number"
+          },
+          "pricingPlans": {
+            "label": "Pricing Plans",
+            "format": "array"
+          }
+        }
+      }
+    }
+  }
+}
