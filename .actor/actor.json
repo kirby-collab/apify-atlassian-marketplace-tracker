@@ -1,9 +1,9 @@
 {
   "actorSpecification": 1,
   "name": "atlassian-marketplace-tracker",
-  "title": "Atlassian Marketplace Scraper: Jira & Confluence Apps, Reviews, Pricing",
+  "title": "Atlassian Marketplace Scraper: Jira & Confluence Apps",
   "description": "Atlassian Marketplace scraper and tracker for Jira apps and Confluence apps. Export app reviews, ratings, installs, vendor details, and Cloud, Server, and Data Center pricing. Track changes between runs. HTTP only, no proxy needed.",
-  "seoTitle": "Atlassian Marketplace Scraper: Jira & Confluence App Reviews, Pricing",
+  "seoTitle": "Atlassian Marketplace Scraper: Jira Apps, Reviews, Pricing",
   "seoDescription": "Scrape Atlassian Marketplace Jira apps and Confluence apps, including app reviews, ratings, installs, vendors, and pricing. No proxy or API key needed.",
   "categories": [
     "DEVELOPER_TOOLS",
