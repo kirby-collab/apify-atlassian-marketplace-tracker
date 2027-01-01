@@ -8,16 +8,16 @@
       "type": "array",
       "description": "Atlassian Marketplace app keys or listing URLs, e.g. is.origo.jira.tempo-plugin or https://marketplace.atlassian.com/apps/1219004/worklogs-time-tracking-time-reports-timesheets. Processed before search keywords.",
       "editor": "stringList",
-      "prefill": []
+      "prefill": [
+        "is.origo.jira.tempo-plugin"
+      ]
     },
     "searchQueries": {
       "title": "Search keywords",
       "type": "array",
       "description": "Atlassian Marketplace search keywords, e.g. time tracking, diagrams, or workflow. Apps are taken in search-result order.",
       "editor": "stringList",
-      "prefill": [
-        "time tracking"
-      ]
+      "prefill": []
     },
     "hosting": {
       "title": "Hosting",
@@ -44,7 +44,8 @@
       "description": "Maximum total number of unique apps targeted across all app URLs and search keywords.",
       "default": 24,
       "minimum": 1,
-      "maximum": 1000
+      "maximum": 1000,
+      "prefill": 5
     },
     "includeReviews": {
       "title": "Include reviews",
@@ -58,7 +59,8 @@
       "description": "Maximum reviews to return per app. Set to 0 to return no review records.",
       "default": 20,
       "minimum": 0,
-      "maximum": 2000
+      "maximum": 2000,
+      "prefill": 10
     },
     "reviewSort": {
       "title": "Review sort",

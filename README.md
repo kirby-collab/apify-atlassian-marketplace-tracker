@@ -1,4 +1,4 @@
-# Atlassian Marketplace App & Review Tracker
+# Atlassian Marketplace Scraper: Jira & Confluence App Reviews
 
 **Atlassian Marketplace scraper** and tracker for **Jira apps** and **Confluence apps**. Track any public app on [Atlassian Marketplace](https://marketplace.atlassian.com) and get clean, structured data: listing details, ratings, review counts, installs, downloads, categories, supported hosting (Cloud, Server, Data Center), **pricing**, versions, and public vendor details. Optionally pull **app reviews** with vendor replies. Run it on a schedule and the tracker compares each run with the previous one, so you see **rating changes, new reviews, version updates, and pricing changes**.
 
